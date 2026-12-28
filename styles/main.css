@@ -1,0 +1,357 @@
+/* 
+ANTARA Premium Design System
+Affective Natural-language Technology for Analysis, Response & Assistance
+Strict Palette Implementation:
+  Primary Brand: #C65D3B (Warm Terracotta)
+  Primary Hover: #A84A2E (Darker Terracotta)
+  Primary Active: #8E3B22 (Deep Terracotta)
+  Accent Sage: #7A9A7E (Sage Green)
+  Accent Peach: #FDE8D8 (Soft Peach)
+  Warm Cream: #FFF8F0 (Main Background)
+  Dark Warm Brown: #2B1D16 (Primary Text & Headings)
+  Pure White: #FFFFFF (Cards & Surfaces)
+  Muted Warm Brown: #756358 (Secondary text)
+  Border Subtle: #EAD7C7 (Card borders)
+STRICT CONSTRAINT: ZERO BLUE, ZERO NAVY, ZERO SKY BLUE, ZERO ROYAL BLUE ANYWHERE IN THE UI.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --antara-primary: #C65D3B;
+    --antara-primary-hover: #A84A2E;
+    --antara-primary-active: #8E3B22;
+    --antara-sage: #7A9A7E;
+    --antara-peach: #FDE8D8;
+    --antara-bg-warm: #FFF8F0;
+    --antara-brown: #2B1D16;
+    --antara-surface: #FFFFFF;
+    --antara-border: #EAD7C7;
+    --antara-text-muted: #756358;
+}
+
+/* Global Application Base - Warm Cream across all containers */
+html, body, .stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"],
+section.main,
+.main,
+.block-container,
+div[data-testid="stAppViewBlockContainer"] {
+    background-color: #FFF8F0 !important;
+    background: linear-gradient(180deg, #FFF8F0 0%, #FAEDE1 100%) !important;
+    color: #2B1D16 !important;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+}
+
+/* Headings with Space Grotesk */
+h1, h2, h3, h4, h5, h6, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
+    font-family: 'Space Grotesk', sans-serif !important;
+    color: #2B1D16 !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+}
+
+h1 { font-size: 38px !important; line-height: 1.25 !important; }
+h2 { font-size: 28px !important; line-height: 1.3 !important; }
+h3 { font-size: 22px !important; line-height: 1.4 !important; }
+
+/* Sidebar Premium Styling */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div {
+    background: linear-gradient(180deg, #FBF2E9 0%, #F6E6D7 100%) !important;
+    background-color: #FBF2E9 !important;
+    border-right: 1.5px solid var(--antara-border) !important;
+    box-shadow: 2px 0 16px rgba(43, 29, 22, 0.05) !important;
+}
+
+/* Hide Default Streamlit Auto-Generated Sidebar Navigation */
+[data-testid="stSidebarNav"],
+div[data-testid="stSidebarNav"],
+ul[data-testid="stSidebarNavItems"],
+nav[data-testid="stSidebarNav"] {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0px !important;
+    overflow: hidden !important;
+}
+
+/* ALL PRIMARY BUTTONS & SELECTED NAV BUTTONS - Warm Terracotta */
+button[data-testid="baseButton-primary"],
+div[data-testid="stFormSubmitButton"] > button,
+button[kind="primary"],
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #C65D3B 0%, #D46F4E 100%) !important;
+    background-color: #C65D3B !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    padding: 12px 28px !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 4px 18px rgba(198, 93, 59, 0.32) !important;
+}
+
+button[data-testid="baseButton-primary"]:hover,
+div[data-testid="stFormSubmitButton"] > button:hover,
+button[kind="primary"]:hover,
+.stButton > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #A84A2E 0%, #BE5637 100%) !important;
+    background-color: #A84A2E !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 24px rgba(168, 74, 46, 0.40) !important;
+}
+
+button[data-testid="baseButton-primary"]:active,
+button[data-testid="baseButton-primary"]:focus,
+div[data-testid="stFormSubmitButton"] > button:active,
+div[data-testid="stFormSubmitButton"] > button:focus {
+    background: #8E3B22 !important;
+    background-color: #8E3B22 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 0 3px rgba(198, 93, 59, 0.4) !important;
+    outline: none !important;
+}
+
+/* ALL SECONDARY BUTTONS (Unselected Navigation, Controls, Presets) */
+button[data-testid="baseButton-secondary"],
+div[data-testid="stButton"] > button,
+button[kind="secondary"],
+.stButton > button[kind="secondary"],
+.stButton > button {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #2B1D16 !important;
+    border: 1.5px solid #EAD7C7 !important;
+    border-radius: 12px !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    padding: 10px 20px !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 2px 8px rgba(43, 29, 22, 0.04) !important;
+}
+
+button[data-testid="baseButton-secondary"]:hover,
+div[data-testid="stButton"] > button:hover,
+button[kind="secondary"]:hover,
+.stButton > button[kind="secondary"]:hover,
+.stButton > button:hover {
+    border-color: #C65D3B !important;
+    color: #C65D3B !important;
+    background: #FDE8D8 !important;
+    background-color: #FDE8D8 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 14px rgba(198, 93, 59, 0.18) !important;
+}
+
+button[data-testid="baseButton-secondary"]:active,
+button[data-testid="baseButton-secondary"]:focus,
+div[data-testid="stButton"] > button:active,
+div[data-testid="stButton"] > button:focus {
+    border-color: #C65D3B !important;
+    color: #FFFFFF !important;
+    background: #C65D3B !important;
+    background-color: #C65D3B !important;
+    box-shadow: 0 0 0 3px rgba(198, 93, 59, 0.3) !important;
+    outline: none !important;
+}
+
+/* Form Inputs & Text Area - White surface, Warm border, Dark Brown text */
+.stTextArea textarea, .stTextInput input, [data-baseweb="input"], [data-baseweb="textarea"] {
+    background-color: #FFFFFF !important;
+    color: #2B1D16 !important;
+    border: 1.8px solid #EAD7C7 !important;
+    border-radius: 14px !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    padding: 16px !important;
+    box-shadow: 0 2px 10px rgba(43, 29, 22, 0.03) !important;
+    transition: all 0.2s ease !important;
+}
+
+.stTextArea textarea:focus, .stTextInput input:focus, [data-baseweb="input"]:focus-within, [data-baseweb="textarea"]:focus-within {
+    border-color: #C65D3B !important;
+    box-shadow: 0 0 0 3px rgba(198, 93, 59, 0.25) !important;
+    outline: none !important;
+}
+
+/* Eliminate All Blue Browser Focus Outlines */
+*:focus {
+    outline: none !important;
+}
+
+*:focus-visible {
+    outline: 2px solid #C65D3B !important;
+    outline-offset: 1px !important;
+}
+
+/* Links - Warm Terracotta (ABSOLUTELY NO BLUE) */
+a, a:link, a:visited {
+    color: #C65D3B !important;
+    text-decoration: none !important;
+}
+
+a:hover, a:active {
+    color: #A84A2E !important;
+    text-decoration: underline !important;
+}
+
+/* Streamlit Tabs - Warm Terracotta indicator */
+[data-testid="stTabs"] button[aria-selected="true"] {
+    color: #C65D3B !important;
+    border-bottom: 3px solid #C65D3B !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stTabs"] button {
+    color: #756358 !important;
+}
+
+/* Streamlit Expander */
+div[data-testid="stExpander"] {
+    background: #FFFFFF !important;
+    border: 1.5px solid #EAD7C7 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 2px 10px rgba(43, 29, 22, 0.04) !important;
+}
+
+div[data-testid="stExpander"] details {
+    border: none !important;
+    background: transparent !important;
+}
+
+div[data-testid="stExpander"] summary {
+    color: #2B1D16 !important;
+    font-weight: 600 !important;
+}
+
+div[data-testid="stExpander"] summary:hover {
+    color: #C65D3B !important;
+}
+
+/* Checkbox, Radio, and Slider controls - Warm Terracotta & Sage */
+input[type="checkbox"], input[type="radio"] {
+    accent-color: #C65D3B !important;
+}
+
+div[data-baseweb="slider"] [role="slider"] {
+    background-color: #C65D3B !important;
+    border-color: #C65D3B !important;
+}
+
+div[data-baseweb="slider"] div[data-testid="stSliderTickBar"] {
+    background-color: #EAD7C7 !important;
+}
+
+/* Header & Toolbar Styling */
+header[data-testid="stHeader"] {
+    background-color: rgba(255, 248, 240, 0.92) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+footer {
+    display: none !important;
+}
+
+/* ============================================================
+   GLOBAL STREAMLIT BLUE OVERRIDE
+   Forces every default Streamlit accent (widget rings, slider
+   tracks, radio fills, progress bars, toggles, multiselect
+   tags, file uploader, spinner, toast, status) from the default
+   blue (#0068C9 / #FF4B4B / rgb(49,130,206)) to Warm Terracotta.
+   ============================================================ */
+
+/* Slider track fill */
+div[data-baseweb="slider"] div[role="progressbar"],
+div[data-baseweb="slider"] div[role="progressbar"] > div {
+    background-color: #C65D3B !important;
+}
+
+/* Toggle / Switch */
+div[data-baseweb="toggle"] span,
+div[data-baseweb="toggle"] input:checked + span {
+    background-color: #C65D3B !important;
+}
+
+/* Radio button fill */
+div[data-baseweb="radio"] div[data-baseweb="radio-inner"] {
+    background-color: #C65D3B !important;
+    border-color: #C65D3B !important;
+}
+
+/* Multiselect tags */
+span[data-baseweb="tag"] {
+    background-color: #FDE8D8 !important;
+    color: #C65D3B !important;
+    border: 1px solid #C65D3B !important;
+}
+
+/* Select box focus & highlight */
+[data-baseweb="select"] [data-baseweb="input"]:focus-within,
+[data-baseweb="popover"] li[aria-selected="true"],
+[data-baseweb="menu"] li[aria-selected="true"],
+ul[role="listbox"] li:hover {
+    background-color: #FDE8D8 !important;
+    color: #2B1D16 !important;
+}
+
+/* Progress bar / spinner */
+div[data-testid="stStatusWidget"],
+div[role="progressbar"] > div,
+.stProgress > div > div {
+    background-color: #C65D3B !important;
+}
+
+/* Streamlit toast / status elements */
+div[data-testid="stToast"] {
+    border-left-color: #C65D3B !important;
+}
+
+/* File uploader active border */
+div[data-testid="stFileUploader"] section:focus-within {
+    border-color: #C65D3B !important;
+    box-shadow: 0 0 0 3px rgba(198, 93, 59, 0.25) !important;
+}
+
+/* Number input focus */
+div[data-baseweb="input"]:focus-within {
+    border-color: #C65D3B !important;
+    box-shadow: 0 0 0 3px rgba(198, 93, 59, 0.25) !important;
+}
+
+/* Date picker highlight */
+div[data-baseweb="calendar"] td[aria-selected="true"] {
+    background-color: #C65D3B !important;
+}
+
+/* Metric delta positive/negative override */
+div[data-testid="stMetricDelta"] svg {
+    fill: #C65D3B !important;
+}
+
+/* Chat input focus */
+div[data-testid="stChatInput"] textarea:focus {
+    border-color: #C65D3B !important;
+    box-shadow: 0 0 0 3px rgba(198, 93, 59, 0.25) !important;
+}
+
+/* ANY remaining blue override via attribute selectors */
+[style*="rgb(49, 130, 206)"],
+[style*="rgb(14, 17, 23)"] {
+    color: #C65D3B !important;
+}
+
+/* Streamlit info/primary colored elements override */
+.stAlert [data-testid="stNotificationContentInfo"] {
+    background-color: #FDE8D8 !important;
+    color: #2B1D16 !important;
+    border-left-color: #C65D3B !important;
+}

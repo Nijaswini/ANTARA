@@ -1,0 +1,40 @@
+{
+  "dataset_name": "ANTARA Multiclass Affective Benchmark Corpus",
+  "primary_sources": [
+    "dair-ai/emotion benchmark taxonomy (Saravia et al.)",
+    "Google Research GoEmotions affective corpus",
+    "ISEAR (International Survey on Emotion Antecedents and Reactions)"
+  ],
+  "target_taxonomy": [
+    "joy",
+    "sadness",
+    "anger",
+    "fear",
+    "love",
+    "surprise",
+    "frustration",
+    "nervousness",
+    "disappointment",
+    "gratitude",
+    "confusion",
+    "neutral"
+  ],
+  "total_instances": 23318,
+  "train_instances": 18654,
+  "test_instances": 4664,
+  "class_distribution": {
+    "anger": 2873,
+    "confusion": 18,
+    "disappointment": 18,
+    "fear": 2392,
+    "frustration": 18,
+    "gratitude": 1909,
+    "joy": 7282,
+    "love": 1639,
+    "nervousness": 23,
+    "neutral": 18,
+    "sadness": 6412,
+    "surprise": 716
+  },
+  "preprocessing_notes": "Affective contraction expansion, repetitive character normalization, emotional exclamation clustering, negation preservation."
+}
